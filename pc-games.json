@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 3,
+  "games": [
+    {
+      "schemaVersion": 3,
+      "id": "mod-FOUNDRY",
+      "name": "FOUNDRY",
+      "version": "0.1.0-beta",
+      "author": "Kiessar",
+      "description": "Beta haptics for FOUNDRY (Unity Mono, BepInEx 5): dynamite throw/landing/explosion, building placement, item pickup and throttled footsteps, driven by the game's own Lockstep events.",
+      "protocols": [
+        "bHaptics"
+      ],
+      "categories": [
+        "pc"
+      ],
+      "targets": {
+        "pc": {
+          "steamAppId": 983870,
+          "steamFolderName": "FOUNDRY",
+          "executableNames": [
+            "Foundry.exe"
+          ],
+          "protonSupport": "proton",
+          "installPathHints": [
+            "steamapps/common/FOUNDRY"
+          ],
+          "releaseUrl": "https://github.com/Kiessar/mod-FOUNDRY/releases",
+          "note": "Beta. EventForge BepInEx 5 (Mono) plugin for FOUNDRY: BepInEx 5.4.x (win x64) must already be installed in the game folder - this zip only contains FoundryEventTap.dll. Transport.Url and the mapping path live in the plugin's BepInEx config file (BepInEx/config/dev.chris.eventforge.foundry.cfg). Beta: 8 LHFX rules (dynamite explosion/throw/landing, build placement, pickup, footsteps); mapping still being tuned.",
+          "detection": {
+            "matchMode": "all",
+            "versionSource": "auto",
+            "rules": [
+              {
+                "type": "file",
+                "path": "BepInEx/plugins",
+                "fileName": "FoundryEventTap.dll"
+              }
+            ]
+          },
+          "install": {
+            "steps": [
+              {
+                "kind": "mod_zip",
+                "fileName": "FoundryEventTap-0.1.0-beta.zip",
+                "assetPattern": "FoundryEventTap-*.zip",
+                "targetPath": "BepInEx/plugins",
+                "writeVersionMarker": false,
+                "downloadUrl": "https://github.com/Kiessar/mod-FOUNDRY/releases/download/v0.1.0-beta/FoundryEventTap-0.1.0-beta.zip",
+                "sha256": "d642ec65ddb6d544079814de137440a8675c0d877d965ea78965525093093e1e",
+                "version": "0.1.0-beta"
+              }
+            ]
+          },
+          "uninstall": {
+            "uninstallApk": false,
+            "removeLocalPack": true,
+            "deleteTrackedFiles": true,
+            "deleteFiles": [
+              {
+                "path": "BepInEx/plugins",
+                "fileName": "FoundryEventTap.dll"
+              }
+            ],
+            "deleteFolders": [
+              "BepInEx/config/EventForge/FoundryEventTap"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
