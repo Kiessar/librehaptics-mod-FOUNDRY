@@ -3,13 +3,13 @@
   "games": [
     {
       "schemaVersion": 3,
-      "id": "mod-FOUNDRY",
+      "id": "pc-FOUNDRY",
       "name": "FOUNDRY",
-      "version": "0.1.0-beta",
+      "version": "0.2.0-beta",
       "author": "Kiessar",
-      "description": "Beta haptics for FOUNDRY (Unity Mono, BepInEx 5): dynamite throw/landing/explosion, building placement, item pickup and throttled footsteps, driven by the game's own Lockstep events.",
+      "description": "Beta haptics for FOUNDRY (Unity Mono, BepInEx 5, LH Native ABI): dynamite throw/landing/explosion, building placement, item pickup and throttled footsteps, driven by the game's own Lockstep events.",
       "protocols": [
-        "bHaptics"
+        "LH Native"
       ],
       "categories": [
         "pc"
@@ -26,7 +26,8 @@
             "steamapps/common/FOUNDRY"
           ],
           "releaseUrl": "https://github.com/Kiessar/librehaptics-mod-FOUNDRY/releases",
-          "note": "Beta. EventForge BepInEx 5 (Mono) plugin for FOUNDRY: BepInEx 5.4.x (win x64) must already be installed in the game folder - this zip only contains FoundryEventTap.dll. Transport.Url and the mapping path live in the plugin's BepInEx config file (BepInEx/config/dev.chris.eventforge.foundry.cfg). Beta: 8 LHFX rules (dynamite explosion/throw/landing, build placement, pickup, footsteps); mapping still being tuned.",
+          "modLoader": "bepinex",
+          "note": "Beta. EventForge BepInEx 5 (Mono) plugin for FOUNDRY speaking the LibreHaptics LH Native ABI (64-byte LH_EventPacket over UDP 127.0.0.1:19800 + Windows SHM ring; SendSetActiveGame(pc-FOUNDRY) at startup; FNV-1a effect_hash per effect tag so .lhfxpack overrides/mutes work). BepInEx 5.4.x (win x64) must already be installed in the game folder - this zip only contains FoundryEventTap.dll. Transport.Host/Port/UseSharedMemory/ActiveGame and the mapping path live in BepInEx/config/dev.chris.eventforge.foundry.cfg (vibro layers send SuppressEms, buses/targets from the LHFX metadata). Beta: 8 LHFX rules under 7 effect tags (dynamite explosion/throw/landing/pickup, build placement, item pickup, footsteps); mapping still being tuned.",
           "detection": {
             "matchMode": "all",
             "versionSource": "auto",
@@ -42,13 +43,13 @@
             "steps": [
               {
                 "kind": "mod_zip",
-                "fileName": "FoundryEventTap-0.1.0-beta.zip",
+                "fileName": "FoundryEventTap-0.2.0-beta.zip",
                 "assetPattern": "FoundryEventTap-*.zip",
                 "targetPath": "BepInEx/plugins",
                 "writeVersionMarker": false,
-                "downloadUrl": "https://github.com/Kiessar/librehaptics-mod-FOUNDRY/releases/download/v0.1.0-beta/FoundryEventTap-0.1.0-beta.zip",
-                "sha256": "d642ec65ddb6d544079814de137440a8675c0d877d965ea78965525093093e1e",
-                "version": "0.1.0-beta"
+                "downloadUrl": "https://github.com/Kiessar/librehaptics-mod-FOUNDRY/releases/download/v0.2.0-beta/FoundryEventTap-0.2.0-beta.zip",
+                "sha256": "b35716c112d612fd013a2de1db1594a186cdc8a7f68ed90f354bbd3144e4d5c4",
+                "version": "0.2.0-beta"
               }
             ]
           },
