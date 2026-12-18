@@ -22,7 +22,7 @@
       "installPathHints": [
         "steamapps/common/FOUNDRY"
       ],
-      "releaseUrl": "https://github.com/Kiessar/mod-FOUNDRY/releases",
+      "releaseUrl": "https://github.com/Kiessar/librehaptics-mod-FOUNDRY/releases",
       "note": "Beta. EventForge BepInEx 5 (Mono) plugin for FOUNDRY: BepInEx 5.4.x (win x64) must already be installed in the game folder - this zip only contains FoundryEventTap.dll. Transport.Url and the mapping path live in the plugin's BepInEx config file (BepInEx/config/dev.chris.eventforge.foundry.cfg). Beta: 8 LHFX rules (dynamite explosion/throw/landing, build placement, pickup, footsteps); mapping still being tuned.",
       "detection": {
         "matchMode": "all",
@@ -43,7 +43,7 @@
             "assetPattern": "FoundryEventTap-*.zip",
             "targetPath": "BepInEx/plugins",
             "writeVersionMarker": false,
-            "downloadUrl": "https://github.com/Kiessar/mod-FOUNDRY/releases/download/v0.1.0-beta/FoundryEventTap-0.1.0-beta.zip",
+            "downloadUrl": "https://github.com/Kiessar/librehaptics-mod-FOUNDRY/releases/download/v0.1.0-beta/FoundryEventTap-0.1.0-beta.zip",
             "sha256": "d642ec65ddb6d544079814de137440a8675c0d877d965ea78965525093093e1e",
             "version": "0.1.0-beta"
           }

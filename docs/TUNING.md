@@ -120,11 +120,11 @@ not individually confirmed (the user ran out of time; footsteps/pickup/dynamite 
         E:/SteamLibrary/steamapps/common/FOUNDRY/foundry_Data/Managed/Channel3.dll
     python -m eventforge extract E:/dev/truegear-mods/dump/foundry/dump.cs --out ../eventforge-mods/foundry \
         --game foundry --game-assemblies Assembly-CSharp.dll,Main.dll,Channel3.dll --include "<26 XxxEvent.processEvent ids>"
-    python -m eventforge gen ../eventforge-mods/foundry/events.json --out ../mod-FOUNDRY/src \
+    python -m eventforge gen ../eventforge-mods/foundry/events.json --out ../librehaptics-mod-FOUNDRY/src \
         --game-dir "E:/SteamLibrary/steamapps/common/FOUNDRY" --name FoundryEventTap \
         --variant LibreHaptics --unity mono --allow-virtual --ids "<42 ids>" \
-        --default-mapping ../mod-FOUNDRY/mapping.json
-    cd ../mod-FOUNDRY && ./scripts/build_release.sh 0.1.0-beta
+        --default-mapping ../librehaptics-mod-FOUNDRY/mapping.json
+    cd ../librehaptics-mod-FOUNDRY && ./scripts/build_release.sh 0.1.0-beta
 
 Tuning only needs `mapping.json` copied to `<game>/BepInEx/config/EventForge/FoundryEventTap/mapping.json`
 (hot-reloaded, ~2 s) — no rebuild, no game restart.

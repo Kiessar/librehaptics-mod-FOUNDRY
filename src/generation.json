@@ -1,5 +1,5 @@
 {
- "out_dir": "E:\\dev\\mod-FOUNDRY\\src",
+ "out_dir": "E:\\dev\\librehaptics-mod-FOUNDRY\\src",
  "name": "FoundryEventTap",
  "guid": "dev.chris.eventforge.foundry",
  "variant": "LibreHaptics",
@@ -270,6 +270,6 @@
   "Runtime.cs",
   "Sink.cs"
  ],
- "build": "dotnet build \"E:\\dev\\mod-FOUNDRY\\src\\FoundryEventTap.csproj\" -c Release -p:Variant=LibreHaptics",
- "dll": "E:\\dev\\mod-FOUNDRY\\src\\dist\\LibreHaptics\\FoundryEventTap.dll"
+ "build": "dotnet build \"E:\\dev\\librehaptics-mod-FOUNDRY\\src\\FoundryEventTap.csproj\" -c Release -p:Variant=LibreHaptics",
+ "dll": "E:\\dev\\librehaptics-mod-FOUNDRY\\src\\dist\\LibreHaptics\\FoundryEventTap.dll"
 }
