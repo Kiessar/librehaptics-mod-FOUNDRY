@@ -1,0 +1,383 @@
+{
+  "schema": "eventforge.mapping/1",
+  "note": "FOUNDRY prototype mapping (EventForge, LHFX v1.1). Evidence: capture foundry-smoke3.jsonl (439 s). Fired and mapped: DynamiteTriggerExplosionEvent (lockstep) -> DynamiteGO.triggerExplosion (+3 ms) -> FracturedObject.applyExplosionForce (+11 ms, force 1000 radius 5); throw -> landing 286 ms -> explosion ~2.17 s later. The two explosion-entry rules share mutex 'foundry.explosion' so one blast never stacks; applyExplosionForce is deliberately unmapped (same physical event, and it fired twice for one throw). BuildEntityEvent -> placement thump. updateFootstepSound fires at ~59 Hz (every frame), throttled to 260 ms (~3.8 steps/s). NOT mapped on purpose: DroneMinerGO.notifyAboutDroneTakeOff (5 Hz idle poll, not an event). Never fired in capture (no rule yet): CharacterJetpack.consumeFuelEventCallback, GrappleHookEvent, CritterPickUpEvent, CritterInteractionEvent, SectorUnlockEvent, QueueResearchEvent, DrillBotInteraction, UseWaterToolEvent. Lockstep events carry no numeric params (fields not captured yet), so intensities are fixed values.",
+  "rules": [
+    {
+      "on": "DynamiteTriggerExplosionEvent.processEvent",
+      "when": "",
+      "cooldown_ms": 350,
+      "mutex": "foundry.explosion",
+      "mutex_ms": 600,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "foundry.explosion",
+          "name": "Dynamite explosion",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 10,
+          "target_bus": "CRITICAL_IMPACT",
+          "tags": [
+            "impact",
+            "explosion"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_point",
+          "spread_radius": 0.4,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.95"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 10,
+              "decay_ms": 800,
+              "sustain_level": 0.3,
+              "release_ms": 150
+            },
+            "parameters": {
+              "fill": "all",
+              "gain": "intensity"
+            }
+          },
+          {
+            "id": "blast",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 0,
+              "decay_ms": 260,
+              "sustain_level": 0.0,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "0.9"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "DynamiteGO.triggerExplosion",
+      "when": "",
+      "cooldown_ms": 350,
+      "mutex": "foundry.explosion",
+      "mutex_ms": 600,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "foundry.explosion.visual",
+          "name": "Dynamite explosion (managed fallback)",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 9,
+          "target_bus": "CRITICAL_IMPACT",
+          "tags": [
+            "impact",
+            "explosion"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_point",
+          "spread_radius": 0.4,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.95"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 10,
+              "decay_ms": 800,
+              "sustain_level": 0.3,
+              "release_ms": 150
+            },
+            "parameters": {
+              "fill": "all",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "DynamiteThrowEvent.processEvent",
+      "when": "",
+      "cooldown_ms": 150,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "foundry.dynamite.throw",
+          "name": "Dynamite thrown",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 6,
+          "target_bus": "ENVIRONMENT",
+          "tags": [
+            "impact",
+            "throw"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_point",
+          "spread_radius": 0.4,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.30"
+        },
+        "layers": [
+          {
+            "id": "whoosh",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 5,
+              "decay_ms": 180,
+              "sustain_level": 0.05,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "DynamiteLandingEvent.processEvent",
+      "when": "",
+      "cooldown_ms": 120,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "foundry.dynamite.land",
+          "name": "Dynamite lands",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 4,
+          "target_bus": "ENVIRONMENT",
+          "tags": [
+            "impact"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_point",
+          "spread_radius": 0.4,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.14"
+        },
+        "layers": [
+          {
+            "id": "tick",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 0,
+              "decay_ms": 90,
+              "sustain_level": 0.0,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "DynamitePickupEvent.processEvent",
+      "when": "",
+      "cooldown_ms": 100,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "foundry.dynamite.pickup",
+          "name": "Dynamite picked up",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 3,
+          "target_bus": "UI_FEEDBACK",
+          "tags": [
+            "pickup",
+            "item"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_point",
+          "spread_radius": 0.4,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.12"
+        },
+        "layers": [
+          {
+            "id": "blip",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 0,
+              "decay_ms": 100,
+              "sustain_level": 0.0,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "BuildEntityEvent.processEvent",
+      "when": "",
+      "cooldown_ms": 120,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "foundry.build.place",
+          "name": "Building placed",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 5,
+          "target_bus": "ENVIRONMENT",
+          "tags": [
+            "build",
+            "item"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_point",
+          "spread_radius": 0.4,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.36"
+        },
+        "layers": [
+          {
+            "id": "thump",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 5,
+              "decay_ms": 240,
+              "sustain_level": 0.1,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "both",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "InfoMessageSystem.showItemPickupCharacterInfoMessage",
+      "when": "count > 0",
+      "cooldown_ms": 90,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "foundry.item.pickup",
+          "name": "Item pickup blip",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 3,
+          "target_bus": "UI_FEEDBACK",
+          "tags": [
+            "pickup",
+            "item"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_point",
+          "spread_radius": 0.4,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "clamp(0.14 + 0.01 * count, 0.14, 0.22)"
+        },
+        "layers": [
+          {
+            "id": "blip",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 5,
+              "decay_ms": 100,
+              "sustain_level": 0.0,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "RenderCharacter.updateFootstepSound",
+      "when": "speedToUse > 3",
+      "cooldown_ms": 260,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "foundry.footstep",
+          "name": "Footstep",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 2,
+          "target_bus": "ENVIRONMENT",
+          "tags": [
+            "movement"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_point",
+          "spread_radius": 0.4,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "clamp(0.05 + 0.01 * speedToUse, 0.06, 0.16)"
+        },
+        "layers": [
+          {
+            "id": "step",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 0,
+              "decay_ms": 90,
+              "sustain_level": 0.0,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

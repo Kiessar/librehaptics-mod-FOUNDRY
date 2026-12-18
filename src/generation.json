@@ -1,0 +1,275 @@
+{
+ "out_dir": "E:\\dev\\mod-FOUNDRY\\src",
+ "name": "FoundryEventTap",
+ "guid": "dev.chris.eventforge.foundry",
+ "variant": "LibreHaptics",
+ "game": "foundry",
+ "unity": "mono",
+ "managed_dir": "E:/SteamLibrary/steamapps/common/FOUNDRY\\foundry_Data\\Managed",
+ "events": [
+  {
+   "index": 0,
+   "id": "FracturedObject.applyExplosionForce",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 1,
+   "id": "DynamiteGO.triggerExplosion",
+   "category": "impact",
+   "score": 0.98
+  },
+  {
+   "index": 2,
+   "id": "InfoMessageSystem.nativeItemPickupCharacterInfoMessage",
+   "category": "item",
+   "score": 0.85
+  },
+  {
+   "index": 3,
+   "id": "InfoMessageSystem.showItemPickupCharacterInfoMessage",
+   "category": "item",
+   "score": 0.85
+  },
+  {
+   "index": 4,
+   "id": "NativelyManagedCritterController.onHurt",
+   "category": "damage",
+   "score": 0.83
+  },
+  {
+   "index": 5,
+   "id": "TrainTopGO.onTrainVehicleCollision",
+   "category": "impact",
+   "score": 0.83
+  },
+  {
+   "index": 6,
+   "id": "TrainVehicleGO.onTrainVehicleCollision",
+   "category": "impact",
+   "score": 0.83
+  },
+  {
+   "index": 7,
+   "id": "ExplodingProjectileExplosion2.Explode",
+   "category": "impact",
+   "score": 0.74
+  },
+  {
+   "index": 8,
+   "id": "CharacterJetpack.consumeFuelEventCallback",
+   "category": "item",
+   "score": 0.7
+  },
+  {
+   "index": 9,
+   "id": "HotkeyBarSlot._Pickup",
+   "category": "item",
+   "score": 0.69
+  },
+  {
+   "index": 10,
+   "id": "RenderCharacter.updateFootstepSound",
+   "category": "movement",
+   "score": 0.69
+  },
+  {
+   "index": 11,
+   "id": "RenderCharacter.triggerDynamiteThrow",
+   "category": "impact",
+   "score": 0.68
+  },
+  {
+   "index": 12,
+   "id": "RenderCharacter.triggerExplosiveDetonator",
+   "category": "impact",
+   "score": 0.68
+  },
+  {
+   "index": 13,
+   "id": "RenderCharacter.onSwimStateChanged",
+   "category": "movement",
+   "score": 0.67
+  },
+  {
+   "index": 14,
+   "id": "SkyPlatformViz.OrbitalWeaponFired",
+   "category": "combat",
+   "score": 0.66
+  },
+  {
+   "index": 15,
+   "id": "DroneMinerGO.notifyAboutDroneTakeOff",
+   "category": "damage",
+   "score": 0.61
+  },
+  {
+   "index": 16,
+   "id": "BuildEntityEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 17,
+   "id": "CompleteQuestEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 18,
+   "id": "CritterInteractionEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 19,
+   "id": "CritterPickUpEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 20,
+   "id": "CritterPlaceEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 21,
+   "id": "DiscoverEntityEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 22,
+   "id": "DrillBotInteraction.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 23,
+   "id": "DroppedItemInteractionEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 24,
+   "id": "DynamiteLandingEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 25,
+   "id": "DynamitePickupEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 26,
+   "id": "DynamitePlaceStationaryEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 27,
+   "id": "DynamiteThrowEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 28,
+   "id": "DynamiteTriggerExplosionEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 29,
+   "id": "ExplorationTierUnlockEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 30,
+   "id": "GrappleHookEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 31,
+   "id": "ItemDropEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 32,
+   "id": "OrbitalWeaponEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 33,
+   "id": "PlaceDrillBotEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 34,
+   "id": "QueueResearchEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 35,
+   "id": "RemoveDrillBotEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 36,
+   "id": "SectorUnlockEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 37,
+   "id": "SpaceShipPurchaseEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 38,
+   "id": "ToggleBuildableEntity.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 39,
+   "id": "TrainVehicleHornEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 40,
+   "id": "UpgradeEntityEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  },
+  {
+   "index": 41,
+   "id": "UseWaterToolEvent.processEvent",
+   "category": "signal",
+   "score": 0.5
+  }
+ ],
+ "player": null,
+ "runtime_files": [
+  "Evt.cs",
+  "Expr.cs",
+  "JsonShim.cs",
+  "Mapping.cs",
+  "Protocol.cs",
+  "Runtime.cs",
+  "Sink.cs"
+ ],
+ "build": "dotnet build \"E:\\dev\\mod-FOUNDRY\\src\\FoundryEventTap.csproj\" -c Release -p:Variant=LibreHaptics",
+ "dll": "E:\\dev\\mod-FOUNDRY\\src\\dist\\LibreHaptics\\FoundryEventTap.dll"
+}

@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>FoundryEventTap</AssemblyName>
+    <RootNamespace>EventForge</RootNamespace>
+    <Version>0.1.0-beta</Version>
+    <NoWarn>CS0436;CS0169;CS0649;CS1701;CS1702;NU1701;MSB3277</NoWarn>
+    <GameDir Condition="'$(GameDir)' == ''">E:/SteamLibrary/steamapps/common/FOUNDRY</GameDir>
+    <Variant Condition="'$(Variant)' == ''">LibreHaptics</Variant>
+    <DefineConstants>$(DefineConstants);UNITY_MONO</DefineConstants>
+    <DefineConstants Condition="'$(Variant)' == 'LibreHaptics'">$(DefineConstants);VARIANT_LH</DefineConstants>
+    <DefineConstants Condition="'$(Variant)' == 'TrueGear'">$(DefineConstants);VARIANT_TG</DefineConstants>
+    <EventForgeOut>$(MSBuildProjectDirectory)/dist/$(Variant)/FoundryEventTap.dll</EventForgeOut>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(GameDir)\BepInEx\core\BepInEx.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(GameDir)\BepInEx\core\0Harmony.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(GameDir)\foundry_Data\Managed\Assembly-CSharp.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(GameDir)\foundry_Data\Managed\Main.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(GameDir)\foundry_Data\Managed\Channel3.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(GameDir)\foundry_Data\Managed\UnityEngine.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(GameDir)\foundry_Data\Managed\UnityEngine.CoreModule.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(GameDir)\foundry_Data\Managed\Newtonsoft.Json.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="EventForgeCopy" AfterTargets="Build">
+    <MakeDir Directories="$([System.IO.Path]::GetDirectoryName('$(EventForgeOut)'))" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(EventForgeOut)" />
+  </Target>
+</Project>
