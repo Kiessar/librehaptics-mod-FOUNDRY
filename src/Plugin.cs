@@ -22,8 +22,12 @@ namespace EventForge
 #endif
     {
         public const string Guid = "dev.chris.eventforge.foundry";
-        public const string Version = "0.1.0-beta";
-#if VARIANT_LH
+        public const string Version = "0.2.0-beta";
+#if VARIANT_LHNATIVE
+        public const string VariantName = "LH Native";
+        public const string DefaultUrl = "127.0.0.1:19800";
+        public const string DefaultActiveGame = "pc-FOUNDRY";
+#elif VARIANT_LH
         public const string VariantName = "LibreHaptics";
         public const string DefaultUrl = "ws://127.0.0.1:15881/v2/feedbacks";
 #else
@@ -64,7 +68,17 @@ namespace EventForge
                 "Per-event minimum interval in ms (0 = off; use to tame per-frame hooks).");
             var mappingPath = Config.Bind("Mapping", "MappingFile", "BepInEx/config/EventForge/FoundryEventTap/mapping.json",
                 "LHFX mapping file: event -> haptic asset. Default written on first run; hot-reloaded on change.");
+#if VARIANT_LHNATIVE
+            var host = Config.Bind("Transport", "Host", "127.0.0.1", "LibreHaptics Player host (LH Native ABI, UDP).");
+            var port = Config.Bind("Transport", "Port", 19800,
+                "LibreHaptics Player LH Native UDP port (Player setting LocalUdpEventPort).");
+            var useShm = Config.Bind("Transport", "UseSharedMemory", true,
+                "Use the Windows 128 KB shared-memory ring when the Player exposes it; false = UDP only.");
+            var activeGame = Config.Bind("Transport", "ActiveGame", DefaultActiveGame,
+                "Game id passed to SendSetActiveGame at startup (packs/<id> overrides, GAME: badge). Empty = skip.");
+#else
             var url = Config.Bind("Transport", "Url", DefaultUrl, "WebSocket endpoint of the haptic host.");
+#endif
 
             RT.Enabled = enabled.Value;
             RT.DebugEvents = debug.Value;
@@ -89,6 +103,13 @@ namespace EventForge
             if (capture.Value) Bus.OpenCapture(Abs(root, capturePath.Value));
             Mapper.Load(Abs(root, mappingPath.Value), DefaultMapping.Json);
 
+#if VARIANT_LHNATIVE
+            int nativePort = Math.Max(1, Math.Min(65535, port.Value));
+            RT.NativeSink = new NativeSink(host.Value ?? "127.0.0.1", nativePort, useShm.Value, testOnLoad.Value);
+            RT.NativeSink.SendActiveGame(activeGame.Value ?? "");
+            RT.NativeSink.Start();
+            string transportDesc = RT.NativeSink.Endpoint + " (" + VariantName + ", activeGame=" + (activeGame.Value ?? "") + ")";
+#else
             Uri uri;
             if (!Uri.TryCreate(url.Value, UriKind.Absolute, out uri))
             {
@@ -97,6 +118,8 @@ namespace EventForge
             }
             RT.HapticsSink = new Sink(uri, testOnLoad.Value);
             RT.HapticsSink.Start();
+            string transportDesc = uri.ToString();
+#endif
 
             // one class at a time: a single unresolvable target must not stop the rest
             var harmony = new Harmony(Guid);
@@ -117,7 +140,7 @@ namespace EventForge
             }
             Log.LogInfo($"[{VariantName}] Harmony: {patched} patch classes applied, {failed} failed.");
 
-            Log.LogInfo($"[{VariantName}] loaded v{Version}: {Defs.Count} events extracted, {active} active, transport={uri}");
+            Log.LogInfo($"[{VariantName}] loaded v{Version}: {Defs.Count} events extracted, {active} active, transport={transportDesc}");
         }
 
         static string Abs(string root, string p) => Path.IsPathRooted(p) ? p : Path.Combine(root, p);

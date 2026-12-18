@@ -5,6 +5,9 @@ using System.Reflection;
 using System.Text;
 using BepInEx.Logging;
 using UnityEngine;
+#if VARIANT_LHNATIVE
+using LibreHaptics.Sdk;
+#endif
 
 namespace EventForge
 {
@@ -21,7 +24,11 @@ namespace EventForge
         public static int MaxEventsPerSecond = 200;
         public static int MinIntervalMs;
         public static bool ForwardSourceCamera = true;
+#if VARIANT_LHNATIVE
+        public static NativeSink NativeSink;
+#else
         public static Sink HapticsSink;
+#endif
 
         static long[] _lastByDef = new long[0];
         static int _secBucket = -1;
@@ -59,6 +66,26 @@ namespace EventForge
         /// <summary>Self-test: one pulse per torso quadrant, bypassing the mapping file.</summary>
         public static void SendTestPattern()
         {
+#if VARIANT_LHNATIVE
+            if (NativeSink == null) return;
+            try
+            {
+                uint hash = LhHash.ComputeFnv1a32("TestPattern");
+                var batch = new LhEventPacket[4];
+                float[,] pos = { { 0f, 0.2f, 1f }, { 1f, 0.2f, 0f }, { 0f, 0.2f, -1f }, { -1f, 0.2f, 0f } };
+                for (int i = 0; i < 4; i++)
+                {
+                    batch[i] = LhEventPacket.CreateParametric(
+                        LhBusId.UiFeedback, LhZoneHint.Torso, LhFlags.SuppressEms,
+                        pos[i, 0], pos[i, 1], pos[i, 2], spreadRadius: 0.35f, energy: 0.45f,
+                        attackSharpness: 0.5f, baseFreqHz: 120f, freqGlideHz: 0f, decayMs: 260f,
+                        waveShape: LhWaveShape.Sine, effectHash: hash);
+                }
+                NativeSink.SendBatch(batch, 4);
+                Log.LogInfo("[test] sent F/R/B/L test packets (LH Native).");
+            }
+            catch (Exception ex) { Log.LogError("[test] test pattern failed: " + ex.Message); }
+#else
             try
             {
                 var pulses = new List<Pulse>();
@@ -69,6 +96,7 @@ namespace EventForge
                 Log.LogInfo("[test] queued F/R/B/L test pattern.");
             }
             catch (Exception ex) { Log.LogError("[test] pulse build failed: " + ex.Message); }
+#endif
         }
 
         public static long PointerOf(object o)

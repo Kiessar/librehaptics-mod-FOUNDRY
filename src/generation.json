@@ -2,9 +2,10 @@
  "out_dir": "E:\\dev\\librehaptics-mod-FOUNDRY\\src",
  "name": "FoundryEventTap",
  "guid": "dev.chris.eventforge.foundry",
- "variant": "LibreHaptics",
+ "variant": "LhNative",
  "game": "foundry",
  "unity": "mono",
+ "active_game": "pc-FOUNDRY",
  "managed_dir": "E:/SteamLibrary/steamapps/common/FOUNDRY\\foundry_Data\\Managed",
  "events": [
   {
@@ -265,11 +266,14 @@
   "Evt.cs",
   "Expr.cs",
   "JsonShim.cs",
+  "LhClient.cs",
   "Mapping.cs",
+  "NativeMapping.cs",
+  "NativeSink.cs",
   "Protocol.cs",
   "Runtime.cs",
   "Sink.cs"
  ],
- "build": "dotnet build \"E:\\dev\\librehaptics-mod-FOUNDRY\\src\\FoundryEventTap.csproj\" -c Release -p:Variant=LibreHaptics",
- "dll": "E:\\dev\\librehaptics-mod-FOUNDRY\\src\\dist\\LibreHaptics\\FoundryEventTap.dll"
+ "build": "dotnet build \"E:\\dev\\librehaptics-mod-FOUNDRY\\src\\FoundryEventTap.csproj\" -c Release -p:Variant=LhNative",
+ "dll": "E:\\dev\\librehaptics-mod-FOUNDRY\\src\\dist\\LhNative\\FoundryEventTap.dll"
 }

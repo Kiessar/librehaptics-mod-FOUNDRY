@@ -17,7 +17,7 @@ namespace EventForge
       "lhfx": {
         "lhfx_version": "1.1",
         "metadata": {
-          "id": "foundry.explosion",
+          "id": "FoundryDynamiteExplosion",
           "name": "Dynamite explosion",
           "author": "eventforge",
           "version": "0.1.0",
@@ -79,7 +79,7 @@ namespace EventForge
       "lhfx": {
         "lhfx_version": "1.1",
         "metadata": {
-          "id": "foundry.explosion.visual",
+          "id": "FoundryDynamiteExplosion",
           "name": "Dynamite explosion (managed fallback)",
           "author": "eventforge",
           "version": "0.1.0",
@@ -124,7 +124,7 @@ namespace EventForge
       "lhfx": {
         "lhfx_version": "1.1",
         "metadata": {
-          "id": "foundry.dynamite.throw",
+          "id": "FoundryDynamiteThrow",
           "name": "Dynamite thrown",
           "author": "eventforge",
           "version": "0.1.0",
@@ -169,7 +169,7 @@ namespace EventForge
       "lhfx": {
         "lhfx_version": "1.1",
         "metadata": {
-          "id": "foundry.dynamite.land",
+          "id": "FoundryDynamiteLand",
           "name": "Dynamite lands",
           "author": "eventforge",
           "version": "0.1.0",
@@ -213,7 +213,7 @@ namespace EventForge
       "lhfx": {
         "lhfx_version": "1.1",
         "metadata": {
-          "id": "foundry.dynamite.pickup",
+          "id": "FoundryDynamitePickup",
           "name": "Dynamite picked up",
           "author": "eventforge",
           "version": "0.1.0",
@@ -258,7 +258,7 @@ namespace EventForge
       "lhfx": {
         "lhfx_version": "1.1",
         "metadata": {
-          "id": "foundry.build.place",
+          "id": "FoundryBuildPlace",
           "name": "Building placed",
           "author": "eventforge",
           "version": "0.1.0",
@@ -303,7 +303,7 @@ namespace EventForge
       "lhfx": {
         "lhfx_version": "1.1",
         "metadata": {
-          "id": "foundry.item.pickup",
+          "id": "FoundryItemPickup",
           "name": "Item pickup blip",
           "author": "eventforge",
           "version": "0.1.0",
@@ -348,7 +348,7 @@ namespace EventForge
       "lhfx": {
         "lhfx_version": "1.1",
         "metadata": {
-          "id": "foundry.footstep",
+          "id": "FoundryFootstep",
           "name": "Footstep",
           "author": "eventforge",
           "version": "0.1.0",

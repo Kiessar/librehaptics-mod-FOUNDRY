@@ -7,13 +7,14 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AssemblyName>FoundryEventTap</AssemblyName>
     <RootNamespace>EventForge</RootNamespace>
-    <Version>0.1.0-beta</Version>
+    <Version>0.2.0-beta</Version>
     <NoWarn>CS0436;CS0169;CS0649;CS1701;CS1702;NU1701;MSB3277</NoWarn>
     <GameDir Condition="'$(GameDir)' == ''">E:/SteamLibrary/steamapps/common/FOUNDRY</GameDir>
-    <Variant Condition="'$(Variant)' == ''">LibreHaptics</Variant>
+    <Variant Condition="'$(Variant)' == ''">LhNative</Variant>
     <DefineConstants>$(DefineConstants);UNITY_MONO</DefineConstants>
     <DefineConstants Condition="'$(Variant)' == 'LibreHaptics'">$(DefineConstants);VARIANT_LH</DefineConstants>
     <DefineConstants Condition="'$(Variant)' == 'TrueGear'">$(DefineConstants);VARIANT_TG</DefineConstants>
+    <DefineConstants Condition="'$(Variant)' == 'LhNative'">$(DefineConstants);VARIANT_LHNATIVE</DefineConstants>
     <EventForgeOut>$(MSBuildProjectDirectory)/dist/$(Variant)/FoundryEventTap.dll</EventForgeOut>
   </PropertyGroup>
   <ItemGroup>

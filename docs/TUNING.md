@@ -1,4 +1,4 @@
-# FOUNDRY EventTap — tuning state (beta 0.1.0-beta, saved 2026-12-18)
+# FOUNDRY EventTap — tuning state (beta 0.2.0-beta, updated 2026-12-18)
 
 Everything needed to resume, tune or hand off without redoing the exploration.
 
@@ -14,8 +14,17 @@ Everything needed to resume, tune or hand off without redoing the exploration.
   2 739 top-level types, 13 966 methods, 1 668 nested types skipped. (ThirdParty.dll, mcs.dll, PolyFew stay out.)
   Gameplay logic is mostly native (`extern` methods with RVA 0 -> not hookable); the managed layer is the
   UI/render side and 140 `XxxEvent : LockstepEvent` classes that each override `processEvent()`.
-- Transport used for the playtests: **LibreHaptics Player Desktop** (`E:\dev\librehaptics-phone\desktop-build\LibreHaptics.exe`),
+- Transport used for the playtests (0.1.0-beta): **LibreHaptics Player Desktop** (`E:\dev\librehaptics-phone\desktop-build\LibreHaptics.exe`),
   bHaptics SDK1 emulator on `ws://127.0.0.1:15881/v2/feedbacks`, TrueGear vest over BLE (80 % vibration).
+- Transport since 0.2.0-beta: **LH Native ABI** - 64-byte `LH_EventPacket` over UDP `127.0.0.1:19800`
+  (Player `LocalUdpEventPort`) + the Player's 128 KB Windows SHM ring, via the vendored
+  `sdk/csharp/LhClient.cs` (LibreHaptics-Docs). `SendSetActiveGame("pc-FOUNDRY")` runs once at startup;
+  every packet carries the FNV-1a hash of its effect tag (`metadata.id`) so `.lhfxpack` overrides /
+  mutes in `user_overrides/` or `packs/pc-FOUNDRY/` match. Vibro layers send `SuppressEms`; bus comes
+  from `metadata.target_bus`; attack sharpness = `1 - attack_ms/120`; `decay_ms` is floored to 92 ms for
+  torso one-shots (ERM rule). **Not yet play-tested on the vest** - build + validation only (the
+  0.2.0-beta logical check is a compile + `lh_validate_manifest.py` pass; the 0.1.0-beta LFHX mapping
+  itself is unchanged, only the tag ids were renamed).
 
 ## Artifacts
 
@@ -84,6 +93,18 @@ Never fired in round 2: `CharacterJetpack.consumeFuelEventCallback`, `GrappleHoo
 | 6 | `InfoMessageSystem.showItemPickupCharacterInfoMessage` | front blip 100 ms | `clamp(0.14 + 0.01*count, 0.14, 0.22)` | `when: count > 0`, cooldown 90 |
 | 7 | `RenderCharacter.updateFootstepSound` | front step 90 ms | `clamp(0.05 + 0.01*speedToUse, 0.06, 0.16)` | `when: speedToUse > 3`, cooldown 260 ms (hook fires at 59 Hz) |
 
+**Effect tags (0.2.0+)** - LHFX `metadata.id`, PascalCase, FNV-1a-hashed into `effect_hash`:
+
+| tag | rule(s) |
+|-----|---------|
+| `FoundryDynamiteExplosion` | 0 + 1 (same physical explosion, one tag so one override/mute hits both) |
+| `FoundryDynamiteThrow` | 2 |
+| `FoundryDynamiteLand` | 3 |
+| `FoundryDynamitePickup` | 4 |
+| `FoundryBuildPlace` | 5 |
+| `FoundryItemPickup` | 6 |
+| `FoundryFootstep` | 7 |
+
 Deliberately unmapped: `FracturedObject.applyExplosionForce` (same physical blast, fires twice per throw),
 `DroneMinerGO.notifyAboutDroneTakeOff` (5 Hz idle poll).
 
@@ -120,11 +141,12 @@ not individually confirmed (the user ran out of time; footsteps/pickup/dynamite 
         E:/SteamLibrary/steamapps/common/FOUNDRY/foundry_Data/Managed/Channel3.dll
     python -m eventforge extract E:/dev/truegear-mods/dump/foundry/dump.cs --out ../eventforge-mods/foundry \
         --game foundry --game-assemblies Assembly-CSharp.dll,Main.dll,Channel3.dll --include "<26 XxxEvent.processEvent ids>"
-    python -m eventforge gen ../eventforge-mods/foundry/events.json --out ../librehaptics-mod-FOUNDRY/src \
+    python -m eventforge gen ../librehaptics-mod-FOUNDRY/dev/events.json --out ../librehaptics-mod-FOUNDRY/src \
         --game-dir "E:/SteamLibrary/steamapps/common/FOUNDRY" --name FoundryEventTap \
-        --variant LibreHaptics --unity mono --allow-virtual --ids "<42 ids>" \
+        --guid dev.chris.eventforge.foundry --display "FOUNDRY EventTap (EventForge)" \
+        --variant LhNative --unity mono --allow-virtual --ids "<42 ids>" --active-game pc-FOUNDRY \
         --default-mapping ../librehaptics-mod-FOUNDRY/mapping.json
-    cd ../librehaptics-mod-FOUNDRY && ./scripts/build_release.sh 0.1.0-beta
+    cd ../librehaptics-mod-FOUNDRY && ./scripts/build_release.sh 0.2.0-beta
 
 Tuning only needs `mapping.json` copied to `<game>/BepInEx/config/EventForge/FoundryEventTap/mapping.json`
 (hot-reloaded, ~2 s) — no rebuild, no game restart.
@@ -132,8 +154,12 @@ Tuning only needs `mapping.json` copied to `<game>/BepInEx/config/EventForge/Fou
 ## State of the game folder right now
 
 - `BepInEx/` 5.4.23.6 + `winhttp.dll` + `doorstop_config.ini` installed (this mod does not bundle it).
-- `BepInEx/plugins/FoundryEventTap.dll` — LibreHaptics variant, installed.
-- `BepInEx/config/dev.chris.eventforge.foundry.cfg` — mapping path, transport URL, capture settings.
+- `BepInEx/plugins/` — empty since 2026-12-18 22:00 (the 0.1.0-beta LibreHaptics-variant dll was moved to
+  `hermes\cache\scratch\modfoundry-backup\FoundryEventTap.dll` for the Player install test, which never ran).
+  Re-install with `python -m eventforge install ../librehaptics-mod-FOUNDRY/src --game-dir "E:/SteamLibrary/steamapps/common/FOUNDRY" --variant LhNative --name FoundryEventTap.dll`.
+- `BepInEx/config/dev.chris.eventforge.foundry.cfg` — still the 0.1.0-beta layout (`Transport.Url = ws://...15881`);
+  the LhNative build binds `Transport.Host/Port/UseSharedMemory/ActiveGame` instead (stale keys are ignored,
+  delete the file to get the new defaults).
 - `BepInEx/config/EventForge/FoundryEventTap/mapping.json` — copy of this repo's mapping (hot-reloaded).
 
 ## Open items
@@ -156,10 +182,15 @@ Tuning only needs `mapping.json` copied to `<game>/BepInEx/config/EventForge/Fou
    sprint ladder beyond `speedToUse`. Confirm or tune; consider removing footsteps if too noisy at scale.
 6. **Noise hook still selected:** `DroneMinerGO.notifyAboutDroneTakeOff` stays in the 42 hooks (unmapped) — remove
    from the `--ids` list on the next gen.
-7. **TrueGear variant** builds (`dist/FoundryEventTap-0.1.0-beta-truegear.dll`) but was never play-tested
-   (transport `ws://127.0.0.1:18233/v1/tact/`).
+7. **LhNative transport untested on the vest** (0.2.0-beta): compiles for all three variants, `tools/lhfx-validate`
+   8/8 OK, official `lh_validate_manifest.py` OK in CI; the first run that must be verified is a Player session
+   with `DebugLog=true`, checking `[LH Native] active game -> pc-FOUNDRY`, `transport sending to udp://127.0.0.1:19800+shm`,
+   `[fx] rule#N ... -> N packet(s)` and that the vest reacts. The legacy `TrueGear` variant
+   (`dist/FoundryEventTap-0.2.0-beta-truegear.dll`) builds but has never been play-tested either.
 8. **Co-op / multiplayer** not considered: `characterHash` is not captured, so events cannot be attributed to the
    local player vs. another player.
-9. **Beta status:** version `0.1.0-beta` is a normal (non-prerelease) GitHub release on purpose — the catalogue
-   sync reads `/releases/latest`, which excludes GitHub prereleases. Drop the `-beta` suffix for 0.2.0.
-10. Catalogue PR (`LibreHaptics/LibreHaptics-Catalog` `sources.json`) is prepared but not opened yet.
+9. **Beta status:** version `0.2.0-beta` is a normal (non-prerelease) GitHub release on purpose — the catalogue
+   sync reads `/releases/latest`, which excludes GitHub prereleases. Drop the `-beta` suffix in 0.3.0.
+10. Catalogue PR (`LibreHaptics/LibreHaptics-Catalog` `sources.json`) is prepared but not opened yet
+    (manifest id is `pc-FOUNDRY`, protocol `LH Native`, repo `Kiessar/librehaptics-mod-FOUNDRY`).
+11. `.lhfxpack` override not built yet: creates one in the Player's `user_overrides/` with `target_game_id: "pc-FOUNDRY"`..
